@@ -1,18 +1,20 @@
 import sys
-
 def analyze_logs(file_path):
     result = {}
     try:
         with open(file_path, "r") as file:
             for line in file:
-                parts = line.split()
-                url = parts[2]
-                status = int(parts[3])
-                if status == 500:
-                    if url in result:
-                        result[url] = result[url] + 1
-                    else:
-                        result[url] = 1
+                try:
+                    parts = line.split()
+                    url = parts[2]
+                    status = int(parts[3])
+                    if status == 500:
+                        if url in result:
+                            result[url] = result[url] + 1
+                        else:
+                            result[url] = 1
+                except(IndexError, ValueError):
+                    continue
                         
         # اینجا حلقه خواندن فایل تمام شده، حالا تحلیل نتیجه:
         max_count = 0
